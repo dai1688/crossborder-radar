@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一分钟做一个你的主页 · 免费网页生成器</title>
+<meta name="description" content="填名字、简介、服务和联系方式，立刻生成一个手机能打开的个人主页或店铺网页，免费下载 HTML。">
+<style>
+  :root{--bg:#0f0f1a;--card:#171728;--line:#2a2a3e;--txt:#ededf5;--sub:#9a9ab0;--pink:#ff2e63;--yellow:#ffc83d}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:"Microsoft YaHei",system-ui,sans-serif;line-height:1.7}
+  .wrap{max-width:1080px;margin:0 auto;padding:24px 16px 80px}
+  a{color:var(--pink);text-decoration:none}
+  h1{font-size:30px;margin:14px 0 6px}
+  .sub{color:var(--sub);font-size:14px}
+  .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;margin-top:20px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px}
+  .panel label{font-size:12px;color:var(--sub)}
+  .panel input,.panel textarea,.panel select{width:100%;background:#0f0f1a;border:1px solid var(--line);color:var(--txt);
+    padding:9px 11px;border-radius:10px;font-size:14px;font-family:inherit}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .btn{background:var(--pink);border:none;color:#fff;font-weight:700;font-size:15px;padding:10px 18px;border-radius:10px;cursor:pointer}
+  .btn2{background:#2a2a3e}
+  .preview{background:#0f0f1a;border:1px solid var(--line);border-radius:16px;padding:10px;min-height:480px}
+  .preview iframe{width:100%;height:640px;border:0;border-radius:12px;background:#fff}
+  .cta{margin-top:20px;background:linear-gradient(135deg,#22101c,#101a1f);border:1px dashed var(--pink);border-radius:14px;padding:16px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="index.html">← 返回爆品雷达</a>
+  <h1>一分钟做一个你的主页</h1>
+  <p class="sub">填几项内容，立刻生成一个手机能打开的个人主页 / 店铺页。免费，能下载 HTML 文件。</p>
+
+  <div class="grid">
+    <div class="panel">
+      <div><label>名字 / 店名 *</label><input id="name" placeholder="例：张三 · 手作甜品"></div>
+      <div><label>一句话简介</label><input id="bio" placeholder="例：每天现做，市区可送"></div>
+      <div><label>标签（逗号分隔）</label><input id="tags" placeholder="例：甜品,手作,同城配送"></div>
+      <div class="row">
+        <div><label>服务 1</label><input id="t1" placeholder="例：生日蛋糕"></div>
+        <div><label>服务 2</label><input id="t2" placeholder="例：下午茶套餐"></div>
+      </div>
+      <div class="row">
+        <div><label>服务 1 说明</label><input id="d1" placeholder="一句话介绍"></div>
+        <div><label>服务 2 说明</label><input id="d2" placeholder="一句话介绍"></div>
+      </div>
+      <div><label>微信号</label><input id="wx" placeholder="例：dyhloveljj"></div>
+      <div><label>手机 / 邮箱（可选）</label><input id="phone" placeholder="例：138xxxx / hi@xx.com"></div>
+      <div><label>主题色</label>
+        <select id="theme"><option value="#ff2e63">玫红</option><option value="#4dc9ff">天蓝</option>
+        <option value="#7cfc8f">清新绿</option><option value="#ffc83d">暖黄</option><option value="#9b7bff">紫</option></select>
+      </div>
+      <div class="btns">
+        <button class="btn" onclick="render()">生成预览</button>
+        <button class="btn btn2" onclick="download()">下载网页文件</button>
+      </div>
+    </div>
+    <div class="preview"><iframe id="frame" title="预览"></iframe></div>
+  </div>
+
+  <div class="cta">不想自己弄？<b>我帮你做好并部署上线</b>：¥99 起，24 小时交付，给你一个能发朋友圈的链接。
+    <a href="services.html">→ 看代做网页服务</a></div>
+</div>
+
+<script>
+function v(id, fb){ var x = document.getElementById(id).value.trim(); return x || fb; }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+function build(){
+  var name = esc(v('name','我的主页'));
+  var bio = esc(v('bio','一句话介绍你自己'));
+  var tags = v('tags','').split(/[,，]/).map(function(s){return s.trim();}).filter(Boolean).map(esc);
+  var items = [];
+  for(var i=1;i<=2;i++){
+    var t = v('t'+i,''), d = v('d'+i,'');
+    if(t) items.push({t:esc(t), d:esc(d)});
+  }
+  var wx = esc(v('wx',''));
+  var phone = esc(v('phone',''));
+  var theme = v('theme','#ff2e63');
+  var tagHtml = tags.map(function(t){return '<span class="t">'+t+'</span>';}).join('');
+  var itemHtml = items.map(function(it){return '<div class="card"><b>'+it.t+'</b><p>'+it.d+'</p></div>';}).join('');
+  var contact = '';
+  if(wx) contact += '<div>微信：'+wx+'</div>';
+  if(phone) contact += '<div>联系：'+phone+'</div>';
+  var initial = name.slice(0,1);
+  return '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>'+name+'</title><style>' +
+    '*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Microsoft YaHei",system-ui,sans-serif;background:#0f0f1a;color:#ededf5;line-height:1.8}' +
+    '.w{max-width:560px;margin:0 auto;padding:48px 20px 60px;text-align:center}' +
+    '.ava{width:88px;height:88px;border-radius:50%;background:'+theme+';display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800;margin:0 auto 16px;color:#fff}' +
+    'h1{font-size:28px}.bio{color:#9a9ab0;margin-top:8px}' +
+    '.tags{margin-top:14px}.t{display:inline-block;background:#171728;border:1px solid #2a2a3e;color:'+theme+';border-radius:999px;padding:2px 12px;font-size:12px;margin:3px}' +
+    '.card{background:#171728;border:1px solid #2a2a3e;border-radius:14px;padding:16px;margin-top:14px;text-align:left}' +
+    '.card b{font-size:16px}.card p{color:#9a9ab0;font-size:14px;margin-top:4px}' +
+    '.contact{margin-top:24px;background:#171728;border:1px solid #2a2a3e;border-radius:14px;padding:16px;font-size:15px}' +
+    '.foot{margin-top:26px;color:#5c5c70;font-size:11px}</style></head><body><div class="w">' +
+    '<div class="ava">'+esc(initial)+'</div><h1>'+name+'</h1><div class="bio">'+bio+'</div>' +
+    '<div class="tags">'+tagHtml+'</div>' + itemHtml +
+    (contact ? '<div class="contact">'+contact+'</div>' : '') +
+    '<div class="foot">made with 跨境爆品雷达 · 网页生成器</div></div></body></html>';
+}
+
+function render(){
+  document.getElementById('frame').srcdoc = build();
+}
+
+function download(){
+  var html = build();
+  var blob = new Blob([html], {type:'text/html;charset=utf-8'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '我的主页.html';
+  a.click();
+}
+
+render();
+</script>
+</body>
+</html>
