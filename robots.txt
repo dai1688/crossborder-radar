@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dai1688.github.io/crossborder-radar/sitemap.xml
