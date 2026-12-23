@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>爆款文案生成器 · 免费生成短视频标题和口播脚本</title>
+<meta name="description" content="输入产品、目标人群和卖点，一键生成 30 条短视频标题钩子 + 3 套 30 秒口播脚本 + 话题标签。免费、在线、不用登录。">
+<style>
+  :root{--bg:#0f0f1a;--card:#171728;--line:#2a2a3e;--txt:#ededf5;--sub:#9a9ab0;
+        --pink:#ff2e63;--yellow:#ffc83d;--blue:#4dc9ff;--green:#7cfc8f}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:"Microsoft YaHei",system-ui,sans-serif;line-height:1.7}
+  .wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+  a{color:var(--pink);text-decoration:none}
+  .back{font-size:13px}
+  h1{font-size:30px;margin:14px 0 6px}
+  .sub{color:var(--sub);font-size:14px}
+  .form{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:20px;background:var(--card);
+        border:1px solid var(--line);border-radius:16px;padding:18px}
+  .form label{font-size:13px;color:var(--sub);display:block;margin-bottom:4px}
+  .form input{width:100%;background:#0f0f1a;border:1px solid var(--line);color:var(--txt);
+        padding:10px 12px;border-radius:10px;font-size:15px}
+  .form .full{grid-column:1/-1}
+  .btn{margin-top:6px;background:var(--pink);border:none;color:#fff;font-size:16px;font-weight:700;
+        padding:12px 22px;border-radius:12px;cursor:pointer}
+  .btn:active{transform:scale(.98)}
+  .out{display:none;margin-top:22px}
+  .block{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  .block h2{font-size:18px;margin-bottom:8px}
+  .hlist{counter-reset:item;list-style:none}
+  .hlist li{padding:6px 4px;border-bottom:1px dashed var(--line);font-size:15px;counter-increment:item}
+  .hlist li::before{content:counter(item);display:inline-block;width:24px;color:var(--yellow);font-weight:700}
+  .script{white-space:pre-wrap;background:#0f0f1a;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;margin-bottom:10px}
+  .tags{color:var(--blue);font-size:14px;word-break:break-word}
+  .copy{float:right;background:transparent;border:1px solid var(--line);color:var(--sub);font-size:12px;
+        padding:4px 10px;border-radius:999px;cursor:pointer}
+  .copy:hover{color:var(--txt);border-color:var(--pink)}
+  .cta{margin-top:20px;background:linear-gradient(135deg,#22101c,#101a1f);border:1px dashed var(--pink);
+        border-radius:14px;padding:16px;font-size:14px}
+  .cta b{color:var(--yellow)}
+  .foot{margin-top:26px;color:var(--sub);font-size:12px}
+  @media(max-width:640px){.form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← 返回爆品雷达</a>
+  <h1>爆款文案生成器</h1>
+  <p class="sub">输入产品 + 人群 + 卖点，一键生成 30 条标题钩子、3 套 30 秒口播脚本、话题标签。免费、不用登录。</p>
+
+  <div class="form">
+    <div><label>产品 / 品类 *</label><input id="prod" placeholder="例：折叠收纳箱"></div>
+    <div><label>目标人群</label><input id="aud" placeholder="例：租房党 / 宝妈"></div>
+    <div><label>卖点 1</label><input id="p1" placeholder="例：折起来只有一半高"></div>
+    <div><label>卖点 2</label><input id="p2" placeholder="例：不用工具 3 秒安装"></div>
+    <div><label>卖点 3</label><input id="p3" placeholder="例：承重 30 公斤"></div>
+    <div><label>价格（可选）</label><input id="price" placeholder="例：19.9 美元"></div>
+    <div class="full"><button class="btn" onclick="gen()">生成 30 条 + 3 套脚本</button></div>
+  </div>
+
+  <div class="out" id="out">
+    <div class="block">
+      <h2>标题钩子（30 条）<button class="copy" onclick="copyText('hooks')">复制全部</button></h2>
+      <ol class="hlist" id="hooks"></ol>
+    </div>
+    <div class="block">
+      <h2>30 秒口播脚本（3 套）<button class="copy" onclick="copyText('scripts')">复制全部</button></h2>
+      <div id="scripts"></div>
+    </div>
+    <div class="block">
+      <h2>话题标签</h2>
+      <div class="tags" id="tags"></div>
+    </div>
+  </div>
+
+  <div class="cta">
+    想要 <b>100 条钩子模板 + 20 套完整脚本 + 30 个带货选题</b>？
+    <a href="buy.html">→ 模板包 ¥9.9</a>（加微信 dyhloveljj 发你）
+  </div>
+  <div class="foot">生成结果仅供创作参考，请结合真实产品信息使用，避免绝对化、医疗化等违规表述。</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+function v(id, fb){ const x = $(id).value.trim(); return x || fb; }
+
+function gen(){
+  const prod = v('prod','这个产品'), aud = v('aud','普通人');
+  const p1 = v('p1','好用'), p2 = v('p2','性价比高'), p3 = v('p3','口碑好');
+  const price = v('price','这个价');
+  const T = [
+    `${aud}别再乱买了，${prod}才是真省钱`,
+    `90%的${aud}都买错了${prod}`,
+    `我花了3个月，才搞懂${prod}`,
+    `${prod}上架3天卖断货，为什么？`,
+    `为什么${prod}突然爆了？真相比你想的扎心`,
+    `${aud}的痛：${p1}……${prod}解决了吗？`,
+    `别再被“${p1}”骗了`,
+    `把${prod}卖到美国，一单能赚多少？`,
+    `如果你是${aud}，这条一定要看完`,
+    `${price}的${prod}，凭什么卖爆？`,
+    `我做了一个实验：用${prod}一周，结果…`,
+    `${aud}必看：让人下单的3个理由`,
+    `千万别买${prod}，除非你知道这3件事`,
+    `为什么我不建议你买贵的${prod}`,
+    `被${p1}折磨过的人，都懂`,
+    `${prod}实测第7天：结果有点意外`,
+    `为什么${aud}都在抢${prod}？`,
+    `${p1}？${p2}？${prod}一次解决`,
+    `同行不想让你知道的${prod}秘密`,
+    `看到${p1}我就知道，${prod}要火`,
+    `花小钱办大事：${prod}到底值不值？`,
+    `${aud}实测：${p2}是真的吗？`,
+    `别问，问就是${prod}`,
+    `${prod}的3个隐藏用法，第2个绝了`,
+    `只花${price}，${p1}我全解决了`,
+    `${aud}都在偷偷用的${prod}`,
+    `买${prod}前，先看这条`,
+    `${prod} vs 大牌：差在哪？`,
+    `这可能是${aud}今年最值的一笔${price}`,
+    `从${p1}到${p3}，我只换了一个${prod}`
+  ];
+  $('hooks').innerHTML = T.map(t=>`<li>${t}</li>`).join('');
+  const S = [
+`【0-3 秒 · 钩子】
+${aud}别再乱买${prod}了，这条帮你省下冤枉钱。
+
+【3-10 秒 · 痛点】
+我知道你最怕的就是：${p1}。试了好几款，不是不好用就是太贵。
+
+【10-20 秒 · 方案】
+直到换成这个${prod}——${p1}，${p2}，${p3}。
+
+【20-28 秒 · 证明】
+关键是只要${price}，同价位几乎没对手。
+
+【28-30 秒 · 行动】
+链接在下面，自己去对比，别被割韭菜。`,
+
+`【0-3 秒 · 钩子】
+为什么${aud}都在抢${prod}？
+
+【3-8 秒 · 反差】
+我一开始也不信，${price}的东西能好到哪去。
+
+【8-18 秒 · 体验】
+用完才发现：${p1}，${p2}，${p3}，这三个点是真省心。
+
+【18-26 秒 · 对比】
+和之前用的比，${p2}；和贵的比，${p3}。
+
+【26-30 秒 · 行动】
+想要同款的，点下面；看完记得回来告诉我值不值。`,
+
+`【0-3 秒 · 钩子】
+如果你是${aud}，${prod}这条一定要看完。
+
+【3-10 秒 · 场景】
+${p1}，每次遇到都想骂人，对吧？
+
+【10-20 秒 · 解决】
+试试这个${prod}：${p2}，${p3}，${price}就能搞定。
+
+【20-26 秒 · 证据】
+我自己用了两周，${p1}的问题没再出现。
+
+【26-30 秒 · 行动】
+需要的直接拍，评论区告诉我你卡在哪。`
+  ];
+  $('scripts').innerHTML = S.map((s,i)=>`<div class="script"><b>脚本 ${i+1}</b>\n${s}</div>`).join('');
+  $('tags').textContent = `#${prod} #好物推荐 #种草 #干货分享 #${aud} #省钱攻略`;
+  $('out').style.display = 'block';
+  $('out').scrollIntoView({behavior:'smooth'});
+  window._hooks = T.join('\n');
+  window._scripts = S.join('\n\n---\n\n');
+}
+
+function copyText(which){
+  const t = which === 'hooks' ? window._hooks : which === 'scripts' ? window._scripts : '';
+  if(!t) return;
+  navigator.clipboard.writeText(t).then(()=>alert('已复制'));
+}
+</script>
+</body>
+</html>
