@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>收纳大师 Storage Master</title>
+<style>
+  body{margin:0;background:#0f0f1a;color:#ededf5;font-family:"Microsoft YaHei",system-ui,sans-serif;
+       display:flex;align-items:center;justify-content:center;min-height:100vh;flex-direction:column;gap:10px}
+  h1{margin:0;font-size:22px}
+  h1 span{color:#ff2e63}
+  .lab{color:#9a9ab0;font-size:13px}
+  canvas{background:#171728;border-radius:16px;border:1px solid #2a2a3e;max-width:96vw;touch-action:none}
+</style>
+</head>
+<body>
+<h1>收纳大师 <span>Storage Master</span></h1>
+<div class="lab">60 秒收纳挑战：拖进箱子，摆整齐，冲高分</div>
+<canvas id="game" width="420" height="520"></canvas>
+<script>
+const cv=document.getElementById("game"), ctx=cv.getContext("2d");
+const W=cv.width,H=cv.height;
+const box={x:60,y:120,w:300,h:250};
+let score=0,time=60,best=+localStorage.getItem("sm_best")||0,items=[],drag=null,over=false,combo=0;
+const colors=["#ff2e63","#ffc83d","#4dc9ff","#7cfc8f","#b78cff"];
+function spawn(){
+  const w=40+Math.random()*50,h=30+Math.random()*36;
+  items.push({x:30+Math.random()*(W-80),y:H-70,w,h,c:colors[Math.floor(Math.random()*colors.length)],box:false});
+}
+function hit(a,b){
+  return a.x<b.x+b.w && a.x+a.w>b.x && a.y<b.y+b.h && a.y+a.h>b.y;
+}
+function inside(a,b){return a.x>=b.x&&a.y>=b.y&&a.x+a.w<=b.x+b.w&&a.y+a.h<=b.y+b.h;}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle="#0f0f1a";ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle="#2a2a3e";ctx.setLineDash([8,6]);
+  ctx.strokeRect(box.x,box.y,box.w,box.h);ctx.setLineDash([]);
+  ctx.fillStyle="#202032";ctx.fillRect(box.x,box.y,box.w,box.h);
+  ctx.fillStyle="#9a9ab0";ctx.font="13px Microsoft YaHei";ctx.fillText("收纳箱",box.x+8,box.y+20);
+  for(const it of items){
+    ctx.fillStyle=it.c;ctx.globalAlpha=it.box?0.92:1;
+    ctx.fillRect(it.x,it.y,it.w,it.h);
+    ctx.globalAlpha=1;ctx.strokeStyle="rgba(0,0,0,.35)";ctx.strokeRect(it.x,it.y,it.w,it.h);
+  }
+  ctx.fillStyle="#ededf5";ctx.font="bold 22px Microsoft YaHei";
+  ctx.fillText("得分 "+score,16,36);ctx.fillText("时间 "+Math.ceil(time),W-120,36);
+  ctx.fillStyle="#9a9ab0";ctx.font="12px Microsoft YaHei";ctx.fillText("最佳 "+best,W-120,56);
+  if(over){
+    ctx.fillStyle="rgba(0,0,0,.7)";ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="#fff";ctx.font="bold 28px Microsoft YaHei";ctx.textAlign="center";
+    ctx.fillText("收纳完成！",W/2,H/2-40);
+    ctx.font="18px Microsoft YaHei";ctx.fillText("得分 "+score+" · 最佳 "+best,W/2,H/2);
+    ctx.fillStyle="#ffc83d";ctx.fillText("点击重新开始",W/2,H/2+40);ctx.textAlign="left";
+  }
+}
+function place(it){
+  if(!inside(it,box)){time-=3;combo=0;return;}
+  for(const o of items){if(o!==it&&o.box&&hit(it,o)){time-=2;combo=0;return;}}
+  it.box=true;
+  it.x=Math.max(box.x,Math.min(it.x,box.x+box.w-it.w));
+  it.y=Math.max(box.y,Math.min(it.y,box.y+box.h-it.h));
+  combo++;score+=10+combo*5;
+  if(Math.random()<0.5)spawn();
+}
+function tick(){
+  if(!over){time-=1/60;if(time<=0){over=true;if(score>best){best=score;localStorage.setItem("sm_best",best);}}}
+  draw();if(!over)requestAnimationFrame(tick);
+}
+function pos(e){
+  const r=cv.getBoundingClientRect(),sx=r.width/W,sy=r.height/H;
+  return {x:(e.clientX-r.left)/sx,y:(e.clientY-r.top)/sy};
+}
+function pick(e){
+  if(over)return;const {x,y}=pos(e);
+  for(let i=items.length-1;i>=0;i--){const it=items[i];
+    if(!it.box&&x>=it.x&&x<=it.x+it.w&&y>=it.y&&y<=it.y+it.h){drag=it;break;}}
+}
+function move(e){
+  if(!drag||over)return;const {x,y}=pos(e);
+  drag.x=x-drag.w/2;drag.y=y-drag.h/2;
+}
+function drop(){if(drag&&!over)place(drag);drag=null;}
+cv.addEventListener("mousedown",pick);cv.addEventListener("mousemove",move);cv.addEventListener("mouseup",drop);
+cv.addEventListener("touchstart",e=>{e.preventDefault();pick(e.touches[0]);},{passive:false});
+cv.addEventListener("touchmove",e=>{e.preventDefault();move(e.touches[0]);},{passive:false});
+cv.addEventListener("touchend",drop);
+cv.addEventListener("click",()=>{if(over){over=false;score=0;time=60;combo=0;items=[];for(let i=0;i<4;i++)spawn();requestAnimationFrame(tick);}});
+for(let i=0;i<4;i++)spawn();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
