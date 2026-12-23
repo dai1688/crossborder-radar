@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>跨境爆品雷达 · Cross-Border Picks Radar</title>
+<style>
+  :root{
+    --bg:#0f0f1a; --card:#171728; --line:#2a2a3e; --txt:#ededf5; --sub:#9a9ab0;
+    --pink:#ff2e63; --yellow:#ffc83d; --blue:#4dc9ff; --green:#7cfc8f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:"Microsoft YaHei",system-ui,sans-serif;line-height:1.6}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 16px 80px}
+  header{display:flex;align-items:center;gap:12px;padding:12px 0 20px;flex-wrap:wrap}
+  .logo{font-size:22px;font-weight:800;letter-spacing:1px}
+  .logo span{color:var(--pink)}
+  nav{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+  nav button{background:var(--card);color:var(--txt);border:1px solid var(--line);
+    padding:8px 16px;border-radius:999px;cursor:pointer;font-size:14px}
+  nav button.on{background:var(--pink);border-color:var(--pink);font-weight:700}
+  .hero{padding:18px 0 8px}
+  .hero h1{font-size:34px;line-height:1.25}
+  .hero p{color:var(--sub);margin-top:8px;font-size:15px}
+  .tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;
+    background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--sub);margin-right:6px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .card h3{font-size:16px;margin-bottom:6px}
+  .card .num{font-size:30px;font-weight:800;margin:4px 0}
+  .card .lab{color:var(--sub);font-size:13px}
+  .card .src{color:var(--sub);font-size:11px;margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+  .up{color:var(--green)} .warn{color:var(--yellow)}
+  table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--sub);font-weight:600;font-size:12px}
+  td .rank{display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;
+    border-radius:6px;background:rgba(255,255,255,.06);font-weight:700;font-size:13px;margin-right:8px}
+  td:nth-child(2){font-weight:600}
+  .calc{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:18px}
+  .calc label{font-size:13px;color:var(--sub);display:block;margin-bottom:4px}
+  .calc input,.calc select{width:100%;background:var(--card);border:1px solid var(--line);
+    color:var(--txt);padding:10px 12px;border-radius:10px;font-size:15px}
+  .calc .full{grid-column:1/-1}
+  .result{grid-column:1/-1;background:linear-gradient(135deg,#25121f,#101a1f);
+    border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:8px}
+  .result .big{font-size:34px;font-weight:800}
+  .result .ok{color:var(--green)} .result .bad{color:var(--pink)}
+  .meter{height:10px;border-radius:999px;background:rgba(255,255,255,.08);margin-top:12px;overflow:hidden}
+  .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--yellow));width:0}
+  .foot{margin-top:40px;color:var(--sub);font-size:12px;text-align:center}
+  .cta{margin-top:18px;background:var(--card);border:1px dashed var(--pink);border-radius:14px;
+    padding:14px 16px;font-size:14px}
+  .cta b{color:var(--pink)}
+  @media(max-width:640px){.calc{grid-template-columns:1fr}.hero h1{font-size:27px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">跨境爆品<span>雷达</span></div>
+    <nav>
+      <button class="on" data-tab="radar">爆品榜</button>
+      <button data-tab="calc">利润计算器</button>
+      <button data-tab="cal">7天选题日历</button>
+      <button data-tab="game">小游戏</button>
+    </nav>
+  </header>
+
+  <section id="tab-radar">
+    <div class="hero">
+      <h1>TikTok 美区 · 12 月爆品雷达</h1>
+      <p><span class="tag">数据更新 2026-12-23</span><span class="tag">公开榜单整理</span><span class="tag">仅供参考，不构成投资建议</span></p>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Beauty & Personal Care</h3><div class="num">$704M–891M</div><div class="lab">30 天 GMV <span class="up">+33.3%</span></div><div class="src">Scrollstash 30d 榜单</div></div>
+      <div class="card"><h3>全身烘干机</h3><div class="num">1.14 万单</div><div class="lab">累计 GMV $236 万 · 60% 靠达人短视频</div><div class="src">EchoTik / 亿恩网 12-16</div></div>
+      <div class="card"><h3>圣诞睡衣</h3><div class="num">$220 万</div><div class="lab">红配绿条纹 · 28 天 · 搜索 +150%</div><div class="src">亿恩网 12-10</div></div>
+      <div class="card"><h3>折叠收纳箱</h3><div class="num">1.8 万单</div><div class="lab">30 天 · $53.6 万 GMV · 1 月搜索翻倍</div><div class="src">Hubfluence 11-12 月</div></div>
+      <div class="card"><h3>护发喷雾</h3><div class="num">19.4 万单</div><div class="lab">Bare Anatomy 迷迭香米水 · 30 天</div><div class="src">Scrollstash Top 1 单品</div></div>
+      <div class="card"><h3>真空压缩袋（带泵）</h3><div class="num">1.5 万单</div><div class="lab">Vacbird X8 · $35 万 GMV · 带电需合规</div><div class="src">Hubfluence</div></div>
+    </div>
+    <table>
+      <thead><tr><th></th><th>类目</th><th>30 天 GMV（估）</th><th>30 天增长</th><th>机会点评</th></tr></thead>
+      <tbody id="rankBody"></tbody>
+    </table>
+    <div class="cta">想拿 <b>完整版选品作战方案</b>（含一柜成本模型、关税与仓储新政日历、资金分档打法）？底部扫码/私信获取。</div>
+  </section>
+
+  <section id="tab-calc" style="display:none">
+    <div class="hero"><h1>选品利润计算器</h1>
+      <p>填入成本与售价，秒算单件毛利、利润率与回本月销。参数来自 2026-12 公开费率，可在下方微调。</p></div>
+    <div class="calc">
+      <div><label>售价（美元）</label><input id="price" type="number" value="24.99"></div>
+      <div><label>采购成本 FOB（美元/件）</label><input id="fob" type="number" value="3.2"></div>
+      <div><label>头程物流（海运+港杂，美元/件）</label><input id="freight" type="number" value="1.9"></div>
+      <div><label>平台佣金 + 支付费率（%）</label><input id="fee" type="number" value="18"></div>
+      <div><label>广告占比（占售价 %，TikTok 含达人佣金）</label><input id="ads" type="number" value="20"></div>
+      <div><label>预估退货/折损（%）</label><input id="ret" type="number" value="4"></div>
+      <div class="full"><label>目标月销（件）</label><input id="vol" type="number" value="300"></div>
+      <div class="result">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <div><div class="lab">单件毛利</div><div class="big" id="rProfit">$0</div></div>
+          <div><div class="lab">利润率</div><div class="big" id="rMargin">0%</div></div>
+          <div><div class="lab">目标月毛利</div><div class="big" id="rMonth">$0</div></div>
+        </div>
+        <div class="meter"><i id="rBar"></i></div>
+        <div class="lab" id="rNote" style="margin-top:8px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-cal" style="display:none">
+    <div class="hero"><h1>7 天选题日历</h1><p>每天一条，数据支撑 + 模板复用，起号节奏不空窗。</p></div>
+    <table>
+      <thead><tr><th>天</th><th>选题</th><th>核心数据点</th><th>目标</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>12 月爆品盘点</td><td>烘干机 $236 万、睡衣 220 万</td><td>开号发布</td></tr>
+        <tr><td>2</td><td>折叠收纳箱为什么火</td><td>30 天 1.8 万单、省 $6.24/件</td><td>带货模板</td></tr>
+        <tr><td>3</td><td>1 月收纳搜索翻倍证据</td><td>SourceReady 搜索曲线</td><td>数据信任</td></tr>
+        <tr><td>4</td><td>新年健身配件清单</td><td>73% 美国人计划多锻炼</td><td>互动引流</td></tr>
+        <tr><td>5</td><td>美妆类目 GMV 拆解</td><td>护发喷雾 19 万单</td><td>垂直吸粉</td></tr>
+        <tr><td>6</td><td>烘干机达人打法复盘</td><td>343 达人 647 视频</td><td>方法论</td></tr>
+        <tr><td>7</td><td>一周涨粉复盘 + 投票</td><td>评论区定方向</td><td>留存</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="tab-game" style="display:none">
+    <div class="hero"><h1>《收纳大师》Storage Master</h1>
+      <p>60 秒收纳挑战：把物品拖进箱子里，摆得越整齐分越高。免费玩，完整版在 itch.io 上架。</p></div>
+    <div style="margin-top:14px;text-align:center">
+      <canvas id="game" width="420" height="520" style="background:#171728;border-radius:16px;border:1px solid var(--line);max-width:100%"></canvas>
+      <div class="lab" style="margin-top:10px">拖动下方物品放进箱子 · 重叠会扣时间</div>
+    </div>
+  </section>
+
+  <div class="foot">Cross-Border Picks Radar · 数据来自公开榜单与第三方分享，仅作参考，不构成投资建议。<br>
+  合作 / 完整版报告：私信或邮件联系。</div>
+</div>
+
+<script>
+// 榜单表
+const ranks = [
+  [1,"美妆个护","$704M–891M","+33.3%","最大金矿，护发喷雾单品 19 万单"],
+  [2,"女装内衣","$188M–240M","+12.0%","塑身衣、果冻文胸出爆款"],
+  [3,"健康","$144M–199M","+12.2%","镁、电解质补充剂走量"],
+  [4,"运动户外","$98M–129M","+36.6%","1 月新年健身潮提前布局"],
+  [5,"3C 电子","$92M–114M","+61.1%","增速猛，认证门槛高"],
+  [6,"家居收纳","$39M–58M","+13.6%","1 月搜索翻倍，折叠=省运费"],
+  [7,"家纺软装","$71M–108M","+53.9%","Comfrt 等冬季床品爆发"],
+  [8,"厨房用品","$41M–54M","+79.5%","meal prep 新年习惯"],
+  [9,"行李箱包","$36M–50M","+139.4%","增速第一，Bogg Bag 出圈"],
+  [10,"宠物用品","$20M–28M","+64.1%","精细化养护需求增长"],
+];
+const tb = document.getElementById("rankBody");
+tb.innerHTML = ranks.map(r=>`<tr><td><span class="rank">${r[0]}</span></td><td>${r[1]}</td><td>${r[2]}</td><td><span class="up">${r[3]}</span></td><td>${r[4]}</td></tr>`).join("");
+
+// 利润计算器
+const $=id=>document.getElementById(id);
+function recalc(){
+  const p=+$("price").value||0, fob=+$("fob").value||0, fr=+$("freight").value||0,
+        fee=+$("fee").value||0, ads=+$("ads").value||0, ret=+$("ret").value||0, vol=+$("vol").value||0;
+  const feeAmt=p*fee/100, adsAmt=p*ads/100, retAmt=p*ret/100;
+  const profit=p-fob-fr-feeAmt-adsAmt-retAmt;
+  const margin=p>0?profit/p*100:0;
+  $("rProfit").textContent="$"+profit.toFixed(2);
+  $("rMargin").textContent=margin.toFixed(1)+"%";
+  $("rMonth").textContent="$"+(profit*vol).toFixed(0);
+  const cls=margin>=15?"ok":(margin>=5?"warn":"bad");
+  $("rMargin").className="big "+cls;
+  $("rBar").style.width=Math.max(0,Math.min(100,margin*2))+"%";
+  $("rNote").textContent = margin>=15 ? "✅ 健康毛利：值得测款。" : margin>=5 ? "⚠️ 毛利偏薄：靠走量与低退货，控制广告占比。" : "❌ 低于 5%：要么提售价，要么换货源，别硬上。";
+}
+["price","fob","freight","fee","ads","ret","vol"].forEach(id=>$(id).addEventListener("input",recalc));
+recalc();
+
+// tab 切换
+document.querySelectorAll("nav button").forEach(b=>{
+  b.addEventListener("click",()=>{
+    document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    ["radar","calc","cal","game"].forEach(t=>$("tab-"+t).style.display = b.dataset.tab===t?"":"none");
+    if(b.dataset.tab==="game" && !window._g) startGame();
+  });
+});
+
+// 小游戏
+function startGame(){
+  window._g=1;
+  const cv=$("game"), ctx=cv.getContext("2d");
+  const W=cv.width,H=cv.height;
+  const box={x:60,y:120,w:300,h:250};
+  let score=0, time=60, best=+localStorage.getItem("sm_best")||0;
+  let items=[], drag=null, timer=null, over=false, combo=0;
+  const colors=["#ff2e63","#ffc83d","#4dc9ff","#7cfc8f","#b78cff"];
+  function spawn(){
+    const w=40+Math.random()*50, h=30+Math.random()*36;
+    items.push({x:30+Math.random()*(W-80), y:H-70, w, h, c:colors[Math.floor(Math.random()*colors.length)], box:false});
+  }
+  function hit(a,b){
+    const r=(x,y,w,h)=>({x,y,w,h});
+    const A=r(a.x,a.y,a.w,a.h), B=r(b.x,b.y,b.w,b.h);
+    return A.x<B.x+B.w && A.x+A.w>B.x && A.y<B.y+B.h && A.y+A.h>B.y;
+  }
+  function inside(a,b){ return a.x>=b.x && a.y>=b.y && a.x+a.w<=b.x+b.w && a.y+a.h<=b.y+b.h; }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle="#0f0f1a"; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle="#2a2a3e"; ctx.setLineDash([8,6]);
+    ctx.strokeRect(box.x,box.y,box.w,box.h); ctx.setLineDash([]);
+    ctx.fillStyle="#202032"; ctx.fillRect(box.x,box.y,box.w,box.h);
+    ctx.fillStyle="#9a9ab0"; ctx.font="13px Microsoft YaHei";
+    ctx.fillText("收纳箱",box.x+8,box.y+20);
+    for(const it of items){
+      ctx.fillStyle=it.c; ctx.globalAlpha=it.box?0.92:1;
+      ctx.fillRect(it.x,it.y,it.w,it.h);
+      ctx.globalAlpha=1; ctx.strokeStyle="rgba(0,0,0,.35)"; ctx.strokeRect(it.x,it.y,it.w,it.h);
+    }
+    ctx.fillStyle="#ededf5"; ctx.font="bold 22px Microsoft YaHei";
+    ctx.fillText("得分 "+score, 16, 36);
+    ctx.fillText("时间 "+Math.ceil(time), W-120, 36);
+    ctx.fillStyle="#9a9ab0"; ctx.font="12px Microsoft YaHei";
+    ctx.fillText("最佳 "+best, W-120, 56);
+    if(over){
+      ctx.fillStyle="rgba(0,0,0,.7)"; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle="#fff"; ctx.font="bold 28px Microsoft YaHei"; ctx.textAlign="center";
+      ctx.fillText("收纳完成！", W/2, H/2-40);
+      ctx.font="18px Microsoft YaHei"; ctx.fillText("得分 "+score+" · 最佳 "+best, W/2, H/2);
+      ctx.fillStyle="#ffc83d"; ctx.fillText("点击重新开始", W/2, H/2+40);
+      ctx.textAlign="left";
+    }
+  }
+  function place(it){
+    if(!inside(it,box)){ time-=3; combo=0; return; }
+    for(const o of items){ if(o!==it && o.box && hit(it,o)){ time-=2; combo=0; return; } }
+    it.box=true; it.x=Math.max(box.x,Math.min(it.x,box.x+box.w-it.w));
+    it.y=Math.max(box.y,Math.min(it.y,box.y+box.h-it.h));
+    combo++; score+=10+combo*5;
+    if(Math.random()<0.5) spawn();
+  }
+  function tick(){
+    if(!over){ time-=1/60; if(time<=0){ over=true; if(score>best){best=score;localStorage.setItem("sm_best",best);} } }
+    draw();
+    if(!over) requestAnimationFrame(tick);
+  }
+  function pick(e){
+    if(over) return;
+    const rect=cv.getBoundingClientRect(), sx=rect.width/W, sy=rect.height/H;
+    const mx=(e.clientX-rect.left)/sx, my=(e.clientY-rect.top)/sy;
+    for(let i=items.length-1;i>=0;i--){ const it=items[i]; if(!it.box && mx>=it.x&&mx<=it.x+it.w&&my>=it.y&&my<=it.y+it.h){ drag=it; break; } }
+  }
+  function move(e){
+    if(!drag||over) return;
+    const rect=cv.getBoundingClientRect(), sx=rect.width/W, sy=rect.height/H;
+    drag.x=(e.clientX-rect.left)/sx-drag.w/2;
+    drag.y=(e.clientY-rect.top)/sy-drag.h/2;
+  }
+  function drop(){ if(drag&&!over){ place(drag); } drag=null; }
+  cv.addEventListener("mousedown",pick); cv.addEventListener("mousemove",move); cv.addEventListener("mouseup",drop);
+  cv.addEventListener("touchstart",e=>{e.preventDefault();pick(e.touches[0]);},{passive:false});
+  cv.addEventListener("touchmove",e=>{e.preventDefault();move(e.touches[0]);},{passive:false});
+  cv.addEventListener("touchend",drop);
+  cv.addEventListener("click",()=>{ if(over){ over=false; score=0; time=60; combo=0; items=[]; for(let i=0;i<4;i++)spawn(); requestAnimationFrame(tick);} });
+  for(let i=0;i<4;i++) spawn();
+  requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
